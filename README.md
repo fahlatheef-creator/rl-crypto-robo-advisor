@@ -1,55 +1,32 @@
-# RL-Driven Sustainable Crypto Robo-Advisor
+# Sustainable Robo-Advisor for Crypto Portfolios (Design Proposal)
 
-**MSc FinTech — National College of Ireland**
-Author: Fahad Abdul Latheef (24322865) | April 2026
+**This is a design, not a built system.** No model has been trained and there are no performance results. Testing it on market data is the next step.
 
----
+Solo project, MSc FinTech, National College of Ireland, April 2026.
 
-## Overview
+## The idea
 
-A sustainable robo-advisory framework using **Proximal Policy Optimization (PPO)** to dynamically allocate a cryptocurrency portfolio (BTC, ETH, LTC) while simultaneously optimising for financial returns, risk management, and ESG sustainability.
+Most automated portfolio tools chase returns only. This proposal describes a reinforcement learning agent that would split a portfolio across Bitcoin, Ethereum and Litecoin while also weighing risk and sustainability.
 
-Reward function: 0.6 x (financial return) - 0.3 x (volatility) + 0.1 x (ESG score)
+The agent would use Proximal Policy Optimisation (PPO) and learn from this reward:
 
-Sustainability is embedded directly into the learning objective — not applied as a post-hoc filter.
+`0.6 x return - 0.3 x volatility + 0.1 x ESG score`
 
----
+## How it would work
 
-## System Components
+1. **Data:** daily prices from Yahoo Finance, with the last 20% held back for testing.
+2. **Inputs:** moving averages, RSI, MACD, volatility and volume.
+3. **Agent:** PPO chooses the weight for each coin.
+4. **Sustainability:** ESG scores averaged across providers, because ratings often disagree.
+5. **Evaluation:** compared with an equal-weight portfolio on return, Sharpe ratio, maximum drawdown and ESG score.
+6. **Explanation:** SHAP to show what drove each allocation.
 
-1. **Data Collection** — Yahoo Finance OHLCV for BTC, ETH, LTC. Temporal 80/20 split.
-2. **Feature Engineering** — Moving averages (7/14-day), RSI, MACD, rolling volatility, volume
-3. **PPO Agent** — Learns portfolio weights across 3 assets via multi-objective reward
-4. **ESG Integration** — Consensus scoring averaged across providers to reduce rating divergence
-5. **Evaluation** — vs equal-weight benchmark: cumulative return, Sharpe ratio, max drawdown, ESG compliance ratio
-6. **Explainability** — SHAP feature attribution per allocation decision
+## Open problems
 
----
+- ESG scores for cryptocurrencies are limited and inconsistent.
+- The reward weights are a judgement and would need testing.
+- Crypto prices change regime quickly, so past patterns may not hold.
 
-## Research Gaps Addressed
+## File
 
-- Most RL portfolio models optimise returns only — this framework embeds ESG into the reward
-- Existing robo-advisors target equity markets; this is crypto-specific
-- Multi-objective reward jointly optimises returns, risk, and sustainability
-- Consensus ESG scoring reduces dependence on any single unreliable provider (Berg et al., 2022)
-
----
-
-## Tech Stack
-
-Python | Stable-Baselines3 (PPO) | OpenAI Gym | yfinance | pandas | scikit-learn | SHAP | matplotlib
-
----
-
-## Key References
-
-- Jiang et al. (2017) — Deep RL Framework for Portfolio Management
-- Pedersen, Fitzgibbons & Pomorski (2021) — Responsible Investing: The ESG-Efficient Frontier
-- Berg, Kolbel & Rigobon (2022) — Aggregate Confusion: The Divergence of ESG Ratings
-- Mnih et al. (2015) — Human-level Control through Deep Reinforcement Learning
-
----
-
-Note: This is a conceptual framework and research proposal. Empirical backtesting with live market data is identified as future work.
-
-Academic project — National College of Ireland, 2026.
+`RL_Robo_Advisor_Proposal.pdf`: the full proposal with references.
